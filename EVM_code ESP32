@@ -1,0 +1,61 @@
+// ESP32 Electronic Voting Machine
+// 4 Candidates
+
+const int candidate1 = 13;
+const int candidate2 = 12;
+const int candidate3 = 14;
+const int candidate4 = 27;
+
+int votes1 = 0;
+int votes2 = 0;
+int votes3 = 0;
+int votes4 = 0;
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(candidate1, INPUT_PULLUP);
+  pinMode(candidate2, INPUT_PULLUP);
+  pinMode(candidate3, INPUT_PULLUP);
+  pinMode(candidate4, INPUT_PULLUP);
+
+  Serial.println("Electronic Voting Machine Ready");
+}
+
+void loop() {
+
+  if (digitalRead(candidate1) == LOW) {
+    votes1++;
+    Serial.println("Vote Cast for Candidate 1");
+    delay(500);
+  }
+
+  if (digitalRead(candidate2) == LOW) {
+    votes2++;
+    Serial.println("Vote Cast for Candidate 2");
+    delay(500);
+  }
+
+  if (digitalRead(candidate3) == LOW) {
+    votes3++;
+    Serial.println("Vote Cast for Candidate 3");
+    delay(500);
+  }
+
+  if (digitalRead(candidate4) == LOW) {
+    votes4++;
+    Serial.println("Vote Cast for Candidate 4");
+    delay(500);
+  }
+
+  Serial.print("C1: ");
+  Serial.print(votes1);
+  Serial.print(" | C2: ");
+  Serial.print(votes2);
+  Serial.print(" | C3: ");
+  Serial.print(votes3);
+  Serial.print(" | C4: ");
+  Serial.println(votes4);
+
+  delay(1000);
+}
